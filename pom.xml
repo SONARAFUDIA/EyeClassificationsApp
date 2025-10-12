@@ -20,6 +20,12 @@
             <artifactId>javafx-fxml</artifactId>
             <version>13</version>
         </dependency>
+        <!-- ONNX Runtime -->
+        <dependency>
+            <groupId>com.microsoft.onnxruntime</groupId>
+            <artifactId>onnxruntime</artifactId>
+            <version>1.16.3</version>
+        </dependency>
     </dependencies>
     <build>
         <plugins>
@@ -29,12 +35,6 @@
                 <version>3.8.0</version>
                 <configuration>
                     <release>11</release>
-                    <compilerArgs>
-                        <arg>--add-reads</arg>
-                        <arg>eyeforeye.eyediseasesclassification=ALL-UNNAMED</arg>
-                        <arg>--add-opens</arg>
-                        <arg>java.desktop/javax.imageio=eyeforeye.eyediseasesclassification</arg>
-                    </compilerArgs>
                 </configuration>
             </plugin>
             <plugin>
@@ -46,13 +46,9 @@
                 </configuration>
                 <executions>
                     <execution>
-                        <!-- Default configuration for running -->
-                        <!-- Usage: mvn clean javafx:run -->
                         <id>default-cli</id>
                     </execution>
                     <execution>
-                        <!-- Configuration for manual attach debugging -->
-                        <!-- Usage: mvn clean javafx:run@debug -->
                         <id>debug</id>
                         <configuration>
                             <options>
@@ -61,7 +57,6 @@
                         </configuration>
                     </execution>
                     <execution>
-                        <!-- Configuration for automatic IDE debugging -->
                         <id>ide-debug</id>
                         <configuration>
                             <options>
@@ -70,7 +65,6 @@
                         </configuration>
                     </execution>
                     <execution>
-                        <!-- Configuration for automatic IDE profiling -->
                         <id>ide-profile</id>
                         <configuration>
                             <options>
