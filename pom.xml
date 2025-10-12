@@ -29,6 +29,12 @@
                 <version>3.8.0</version>
                 <configuration>
                     <release>11</release>
+                    <compilerArgs>
+                        <arg>--add-reads</arg>
+                        <arg>eyeforeye.eyediseasesclassification=ALL-UNNAMED</arg>
+                        <arg>--add-opens</arg>
+                        <arg>java.desktop/javax.imageio=eyeforeye.eyediseasesclassification</arg>
+                    </compilerArgs>
                 </configuration>
             </plugin>
             <plugin>

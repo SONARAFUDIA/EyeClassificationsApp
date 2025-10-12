@@ -32,4 +32,3 @@ public class ModelPredictor {
         return DISEASES[index];
     }
 }
-
